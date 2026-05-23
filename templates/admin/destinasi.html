@@ -1,0 +1,45 @@
+{% extends 'admin/base_admin.html' %}
+{% block title %}Destinasi{% endblock %}
+{% block page_title %}Manajemen Destinasi{% endblock %}
+{% block content %}
+<div class="admin-card">
+  <div class="card-header">
+    <span class="card-title">Data Destinasi Wisata</span>
+    <a href="{{ url_for('admin_destinasi_tambah') }}" class="btn-add"><i class="fas fa-plus"></i> Tambah</a>
+  </div>
+  <div style="padding:16px 24px;border-bottom:1px solid var(--border)">
+    <input type="text" id="table-search" class="form-control" style="max-width:320px" placeholder="Cari destinasi...">
+  </div>
+  {% if items %}
+  <table class="admin-table">
+    <thead>
+      <tr><th>Foto</th><th>Nama</th><th>Kategori</th><th>Lokasi</th><th>Harga</th><th>Rating</th><th>Aksi</th></tr>
+    </thead>
+    <tbody>
+      {% for d in items %}
+      <tr>
+        <td><img class="td-img" src="{{ d.img_url }}" alt="{{ d.nama }}" onerror="this.style.display='none'"></td>
+        <td><strong>{{ d.nama }}</strong></td>
+        <td>{{ d.kategori }}</td>
+        <td>{{ d.lokasi }}</td>
+        <td>{{ d.harga }}</td>
+        <td>⭐ {{ d.rating }}</td>
+        <td>
+          <div class="table-actions">
+            <a href="{{ url_for('admin_destinasi_edit', id=d.id) }}" class="btn-edit"><i class="fas fa-edit"></i> Edit</a>
+            <a href="{{ url_for('admin_destinasi_hapus', id=d.id) }}" class="btn-del" data-confirm="Hapus destinasi '{{ d.nama }}'?"><i class="fas fa-trash"></i></a>
+          </div>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <div class="empty-state">
+    <i class="fas fa-mountain"></i>
+    <h3>Belum ada destinasi</h3>
+    <p>Klik tombol Tambah untuk menambahkan destinasi wisata pertama.</p>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

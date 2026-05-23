@@ -1,0 +1,100 @@
+{% extends 'base.html' %}
+{% block title %}{{ item.nama }} — Dinas Pariwisata{% endblock %}
+
+{% block content %}
+<div class="detail-hero" style="background-image:url('{{ item.img_url }}')">
+  <div class="detail-hero-content">
+    <div class="breadcrumb">
+      <a href="{{ url_for('index') }}">Beranda</a>
+      <i class="fas fa-chevron-right"></i>
+      <a href="{{ url_for('destinasi') }}">Destinasi</a>
+      <i class="fas fa-chevron-right"></i>
+      <span>{{ item.nama }}</span>
+    </div>
+    <h1 style="font-size:clamp(28px,4vw,52px);color:#fff;margin-bottom:10px">{{ item.nama }}</h1>
+    <div style="display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:rgba(255,255,255,0.8)">
+      <span><i class="fas fa-tag"></i> {{ item.kategori }}</span>
+      <span><i class="fas fa-map-marker-alt"></i> {{ item.lokasi }}</span>
+      <span><i class="fas fa-star" style="color:var(--gold)"></i> {{ item.rating }} / 5.0</span>
+    </div>
+  </div>
+</div>
+
+<div class="detail-body">
+  <div class="container">
+    <div class="detail-layout">
+      <div class="detail-content">
+        <h1>{{ item.nama }}</h1>
+        <div class="detail-meta-row">
+          <span class="detail-meta-item"><i class="fas fa-tag"></i> {{ item.kategori }}</span>
+          <span class="detail-meta-item"><i class="fas fa-map-marker-alt"></i> {{ item.lokasi }}</span>
+          <span class="detail-meta-item"><i class="fas fa-star" style="color:var(--gold)"></i> {{ item.rating }}</span>
+          <span class="detail-meta-item"><i class="fas fa-ticket-alt"></i> {{ item.harga }}</span>
+        </div>
+        <div class="detail-text">
+          <p>{{ item.deskripsi }}</p>
+          <p>Destinasi ini menawarkan pengalaman wisata yang tak terlupakan bagi setiap pengunjung. Keindahan alamnya yang masih terjaga membuat tempat ini menjadi salah satu destinasi favorit wisatawan lokal maupun mancanegara.</p>
+          <p>Fasilitas yang tersedia meliputi area parkir luas, toilet umum, mushola, warung makan lokal, dan area bermain anak. Pemandu wisata lokal siap membantu Anda mengenal lebih dalam tentang keunikan destinasi ini.</p>
+        </div>
+
+        {% if lainnya %}
+        <div style="margin-top:48px">
+          <h3 class="related-title">Destinasi Lainnya</h3>
+          <div class="dest-grid">
+            {% for d in lainnya %}
+            <a href="{{ url_for('destinasi_detail', id=d.id) }}" class="dest-card" style="text-decoration:none;color:inherit">
+              <div class="dest-img" style="background-image:url('{{ d.img_url }}')">
+                <span class="dest-cat">{{ d.kategori }}</span>
+                <span class="dest-rating"><i class="fas fa-star"></i> {{ d.rating }}</span>
+              </div>
+              <div class="dest-body">
+                <h3 class="dest-title">{{ d.nama }}</h3>
+                <div class="dest-loc"><i class="fas fa-map-marker-alt"></i> {{ d.lokasi }}</div>
+                <div class="dest-footer">
+                  <div class="dest-price">{{ d.harga }}</div>
+                  <span class="link-btn">Detail <i class="fas fa-arrow-right"></i></span>
+                </div>
+              </div>
+            </a>
+            {% endfor %}
+          </div>
+        </div>
+        {% endif %}
+      </div>
+
+      <div class="detail-sidebar">
+        <div class="sidebar-card">
+          <h3>Informasi Kunjungan</h3>
+          <div class="info-list">
+            <div class="info-row"><span>Jam Buka</span><span>{{ item.buka or 'Setiap hari' }}</span></div>
+            <div class="info-row"><span>Tiket Masuk</span><span>{{ item.harga }}</span></div>
+            <div class="info-row"><span>Lokasi</span><span>{{ item.lokasi }}</span></div>
+            <div class="info-row"><span>Rating</span><span>⭐ {{ item.rating }} / 5.0</span></div>
+            {% if item.telp and item.telp != '-' %}
+            <div class="info-row"><span>Telepon</span><span>{{ item.telp }}</span></div>
+            {% endif %}
+          </div>
+        </div>
+        <div class="sidebar-card">
+          <h3>Tips Berkunjung</h3>
+          <ul style="font-size:14px;color:var(--text-muted);padding-left:16px;display:flex;flex-direction:column;gap:8px">
+            <li>Datang pagi hari untuk menghindari keramaian</li>
+            <li>Bawa topi dan tabir surya</li>
+            <li>Jaga kebersihan dan tidak buang sampah sembarangan</li>
+            <li>Hormati budaya dan adat setempat</li>
+            <li>Beli produk lokal untuk mendukung UMKM daerah</li>
+          </ul>
+        </div>
+        <div class="sidebar-card">
+          <h3>Bagikan</h3>
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <a href="#" style="display:flex;align-items:center;gap:6px;background:#3b5998;color:#fff;padding:8px 14px;border-radius:8px;font-size:13px;text-decoration:none"><i class="fab fa-facebook-f"></i> Facebook</a>
+            <a href="#" style="display:flex;align-items:center;gap:6px;background:#1da1f2;color:#fff;padding:8px 14px;border-radius:8px;font-size:13px;text-decoration:none"><i class="fab fa-twitter"></i> Twitter</a>
+            <a href="#" style="display:flex;align-items:center;gap:6px;background:#25d366;color:#fff;padding:8px 14px;border-radius:8px;font-size:13px;text-decoration:none"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

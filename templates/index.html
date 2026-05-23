@@ -1,0 +1,240 @@
+{% extends 'base.html' %}
+{% block title %}Beranda — Dinas Pariwisata Kabupaten Nusantara{% endblock %}
+
+{% block content %}
+
+<!-- ═══ HERO SLIDER ═══ -->
+<section class="hero">
+  {% for s in sliders %}
+  <div class="hero-slide {% if loop.first %}active{% endif %}"
+       style="background-image:url('{{ s.img_url }}')">
+  </div>
+  {% endfor %}
+
+  <div class="hero-content" id="hero-content">
+    {% if sliders %}
+    <div class="hero-badge"><i class="fas fa-star"></i> Destinasi Unggulan Indonesia</div>
+    <h1 class="hero-title">{{ sliders[0].judul }}<br>{{ sliders[0].subtitle|safe }}</h1>
+    <p class="hero-desc">{{ sliders[0].desc }}</p>
+    <div class="hero-actions">
+      <a href="{{ url_for('destinasi') }}" class="btn-primary"><i class="fas fa-compass"></i> Jelajahi Sekarang</a>
+      <a href="{{ url_for('galeri') }}" class="btn-outline"><i class="fas fa-images"></i> Lihat Galeri</a>
+    </div>
+    {% endif %}
+  </div>
+
+  <div class="hero-dots">
+    {% for s in sliders %}
+    <button class="hero-dot {% if loop.first %}active{% endif %}" onclick="heroGo({{ loop.index0 }})"></button>
+    {% endfor %}
+  </div>
+
+  <div class="hero-stats">
+    <div class="container">
+      <div class="stats-inner">
+        <div class="stat-item">
+          <span class="stat-num" data-count="47">47+</span>
+          <span class="stat-label">Destinasi Wisata</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-num" data-count="12">12</span>
+          <span class="stat-label">Event Aktif</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-num">2.4M+</span>
+          <span class="stat-label">Pengunjung/Tahun</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-num">120+</span>
+          <span class="stat-label">Penghargaan</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ DESTINASI ═══ -->
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-label">Wisata Unggulan</span>
+      <h2 class="section-title">Destinasi Terpopuler</h2>
+      <p class="section-desc">Jelajahi keindahan alam dan budaya yang menakjubkan di Kabupaten Nusantara</p>
+    </div>
+    <div class="dest-grid">
+      {% for d in destinasi %}
+      <a href="{{ url_for('destinasi_detail', id=d.id) }}" class="dest-card" style="display:block;text-decoration:none;color:inherit">
+        <div class="dest-img" style="background-image:url('{{ d.img_url }}')">
+          <span class="dest-cat">{{ d.kategori }}</span>
+          <span class="dest-rating"><i class="fas fa-star"></i> {{ d.rating }}</span>
+        </div>
+        <div class="dest-body">
+          <h3 class="dest-title">{{ d.nama }}</h3>
+          <div class="dest-loc"><i class="fas fa-map-marker-alt"></i> {{ d.lokasi }}</div>
+          <p class="dest-desc">{{ d.deskripsi }}</p>
+          <div class="dest-footer">
+            <div class="dest-price">{{ d.harga }} <small>/ orang</small></div>
+            <span class="link-btn">Detail <i class="fas fa-arrow-right"></i></span>
+          </div>
+        </div>
+      </a>
+      {% endfor %}
+    </div>
+    <div class="view-all-wrap">
+      <a href="{{ url_for('destinasi') }}" class="btn-view-all">Lihat Semua Destinasi <i class="fas fa-arrow-right"></i></a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ EVENTS ═══ -->
+<section class="section events-section">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-label" style="color:var(--gold-light)">Agenda Wisata</span>
+      <h2 class="section-title">Event Terbaru</h2>
+      <p class="section-desc">Jangan lewatkan berbagai festival dan event menarik yang akan segera hadir</p>
+    </div>
+    <div class="event-grid">
+      {% for e in events %}
+      <a href="{{ url_for('event_detail', id=e.id) }}" class="event-card" style="text-decoration:none">
+        <div class="event-date-box">
+          <span class="day">{{ e.hari }}</span>
+          <span class="month">{{ e.bulan }}</span>
+        </div>
+        <div class="event-cat">{{ e.kategori }}</div>
+        <h3 class="event-title">{{ e.nama }}</h3>
+        <p class="event-desc">{{ e.deskripsi }}</p>
+        <div class="event-meta">
+          <span><i class="fas fa-map-marker-alt"></i> {{ e.lokasi }}</span>
+          <span><i class="fas fa-calendar"></i> {{ e.tanggal }}</span>
+        </div>
+      </a>
+      {% endfor %}
+    </div>
+    <div class="view-all-wrap" style="margin-top:32px">
+      <a href="{{ url_for('event') }}" class="btn-view-all white">Lihat Semua Event <i class="fas fa-arrow-right"></i></a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ GALLERY ═══ -->
+<section class="section">
+  <div class="container">
+    <div class="section-header centered">
+      <span class="section-label">Koleksi Visual</span>
+      <h2 class="section-title">Galeri Foto & Video</h2>
+      <p class="section-desc">Abadikan setiap momen indah perjalanan wisata Anda bersama kami</p>
+    </div>
+    <div class="gallery-grid">
+      {% for g in galeri %}
+      <div class="gallery-item" style="background-image:url('{{ g.img_url }}')" onclick="openLightbox('{{ g.img_url }}')">
+        <div class="gallery-overlay"><i class="fas fa-search-plus"></i></div>
+      </div>
+      {% endfor %}
+    </div>
+    <div class="view-all-wrap">
+      <a href="{{ url_for('galeri') }}" class="btn-view-all">Lihat Galeri Lengkap <i class="fas fa-arrow-right"></i></a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ BERITA ═══ -->
+<section class="section news-bg">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-label">Informasi Terkini</span>
+      <h2 class="section-title">Berita & Artikel</h2>
+      <p class="section-desc">Update terbaru seputar pariwisata Kabupaten Nusantara</p>
+    </div>
+    <div class="news-grid">
+      {% if berita %}
+      <a href="{{ url_for('berita_detail', id=berita[0].id) }}" class="news-featured" style="text-decoration:none">
+        <div class="news-feat-img" style="background-image:url('{{ berita[0].img_url }}')"></div>
+        <div class="news-feat-body">
+          <span class="news-tag">{{ berita[0].kategori }}</span>
+          <h3 class="news-title" style="font-size:22px;margin:8px 0 10px">{{ berita[0].judul }}</h3>
+          <p style="font-size:14px;color:var(--text-muted);margin-bottom:12px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden">{{ berita[0].isi }}</p>
+          <div class="news-meta"><i class="fas fa-calendar"></i> {{ berita[0].tanggal }} &nbsp;·&nbsp; <i class="fas fa-user"></i> {{ berita[0].penulis }}</div>
+        </div>
+      </a>
+      <div class="news-list">
+        {% for n in berita[1:4] %}
+        <a href="{{ url_for('berita_detail', id=n.id) }}" class="news-item" style="text-decoration:none">
+          <div class="news-item-img" style="background-image:url('{{ n.img_url }}')"></div>
+          <div class="news-item-body">
+            <span class="news-tag">{{ n.kategori }}</span>
+            <h4 class="news-title">{{ n.judul }}</h4>
+            <div class="news-meta"><i class="fas fa-calendar"></i> {{ n.tanggal }}</div>
+          </div>
+        </a>
+        {% endfor %}
+      </div>
+      {% endif %}
+    </div>
+    <div class="view-all-wrap">
+      <a href="{{ url_for('berita') }}" class="btn-view-all">Baca Semua Berita <i class="fas fa-arrow-right"></i></a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ PENGUMUMAN ═══ -->
+<section class="section peng-bg">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-label">Informasi Resmi</span>
+      <h2 class="section-title">Pengumuman</h2>
+      <p class="section-desc">Informasi penting dan pengumuman resmi dari Dinas Pariwisata</p>
+    </div>
+    <div class="peng-list">
+      {% for p in pengumuman %}
+      <div class="peng-item">
+        <div class="peng-icon {{ 'penting' if p.tipe == 'penting' }}">
+          <i class="fas {{ 'fa-exclamation-triangle' if p.tipe == 'penting' else ('fa-bell' if p.tipe == 'baru' else 'fa-info-circle') }}"></i>
+        </div>
+        <div class="peng-content">
+          <div class="peng-header">
+            <span class="peng-title">{{ p.judul }}</span>
+            <span class="badge badge-{{ p.tipe }}">{{ p.tipe|upper }}</span>
+          </div>
+          <p class="peng-desc">{{ p.deskripsi }}</p>
+          <span class="peng-date"><i class="fas fa-calendar"></i> {{ p.tanggal }}</span>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    <div class="view-all-wrap" style="margin-top:28px">
+      <a href="{{ url_for('pengumuman') }}" class="btn-view-all">Lihat Semua Pengumuman <i class="fas fa-arrow-right"></i></a>
+    </div>
+  </div>
+</section>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+// Update hero content on slide change
+const sliderData = [
+  {% for s in sliders %}
+  { judul: {{ s.judul|tojson }}, subtitle: {{ s.subtitle|tojson }}, desc: {{ s.desc|tojson }} }{% if not loop.last %},{% endif %}
+  {% endfor %}
+];
+
+const origHeroGo = window.heroGo;
+let slideIdx = 0;
+
+window.heroGo = function(idx) {
+  origHeroGo(idx);
+  slideIdx = idx;
+  if (sliderData[idx]) {
+    document.getElementById('hero-content').innerHTML = `
+      <div class="hero-badge"><i class="fas fa-star"></i> Destinasi Unggulan Indonesia</div>
+      <h1 class="hero-title">${sliderData[idx].judul}<br>${sliderData[idx].subtitle}</h1>
+      <p class="hero-desc">${sliderData[idx].desc}</p>
+      <div class="hero-actions">
+        <a href="/destinasi" class="btn-primary"><i class="fas fa-compass"></i> Jelajahi Sekarang</a>
+        <a href="/galeri" class="btn-outline"><i class="fas fa-images"></i> Lihat Galeri</a>
+      </div>`;
+  }
+};
+</script>
+{% endblock %}

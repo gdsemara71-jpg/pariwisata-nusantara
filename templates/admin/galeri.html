@@ -1,0 +1,30 @@
+{% extends 'admin/base_admin.html' %}
+{% block title %}Galeri{% endblock %}{% block page_title %}Manajemen Galeri{% endblock %}
+{% block content %}
+<div class="admin-card">
+  <div class="card-header">
+    <span class="card-title">Data Galeri</span>
+    <a href="{{ url_for('admin_galeri_tambah') }}" class="btn-add"><i class="fas fa-plus"></i> Tambah</a>
+  </div>
+  {% if items %}
+  <table class="admin-table">
+    <thead><tr><th>Foto</th><th>Judul</th><th>Tipe</th><th>Aksi</th></tr></thead>
+    <tbody>
+      {% for g in items %}
+      <tr>
+        <td><img class="td-img" src="{{ g.img_url }}" onerror="this.style.display='none'"></td>
+        <td><strong>{{ g.judul }}</strong></td>
+        <td>{{ g.tipe|upper }}</td>
+        <td><div class="table-actions">
+          <a href="{{ url_for('admin_galeri_edit', id=g.id) }}" class="btn-edit"><i class="fas fa-edit"></i> Edit</a>
+          <a href="{{ url_for('admin_galeri_hapus', id=g.id) }}" class="btn-del" data-confirm="Hapus item galeri ini?"><i class="fas fa-trash"></i></a>
+        </div></td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <div class="empty-state"><i class="fas fa-images"></i><h3>Belum ada galeri</h3></div>
+  {% endif %}
+</div>
+{% endblock %}

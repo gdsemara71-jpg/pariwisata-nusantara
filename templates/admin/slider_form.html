@@ -1,0 +1,42 @@
+{% extends 'admin/base_admin.html' %}
+{% block title %}{{ title }}{% endblock %}{% block page_title %}{{ title }}{% endblock %}
+{% block content %}
+<div class="admin-card">
+  <div class="card-header">
+    <span class="card-title">{{ title }}</span>
+    <a href="{{ url_for('admin_slider') }}" class="btn-cancel"><i class="fas fa-arrow-left"></i> Kembali</a>
+  </div>
+  <div class="card-body">
+    <form method="post">
+      <div class="form-group">
+        <label class="form-label">Teks Atas (label kecil)</label>
+        <input type="text" name="judul" class="form-control" value="{{ item.judul if item else '' }}" placeholder="Contoh: Selamat Datang di">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Subtitle / Judul Besar</label>
+        <input type="text" name="subtitle" class="form-control" value="{{ item.subtitle if item else '' }}" placeholder="Gunakan &lt;em&gt;teks&lt;/em&gt; untuk italic emas">
+        <p class="form-hint">Contoh: Surga &lt;em&gt;Nusantara&lt;/em&gt;</p>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Deskripsi</label>
+        <input type="text" name="desc" class="form-control" value="{{ item.desc if item else '' }}" placeholder="Kalimat pendek di bawah judul">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Urutan Tampil</label>
+        <input type="number" name="urutan" class="form-control" style="max-width:120px" value="{{ item.urutan if item else '1' }}" min="1">
+      </div>
+      <div class="form-group">
+        <label class="form-label">URL Gambar Background <span class="required">*</span></label>
+        <input type="url" name="img_url" id="img_url" class="form-control" value="{{ item.img_url if item else '' }}" placeholder="https://... (gunakan gambar lebar ≥1400px)">
+        <p class="form-hint">Gunakan gambar landscape resolusi tinggi untuk hasil terbaik.</p>
+        <img id="img-preview" class="img-preview {{ 'show' if item and item.img_url }}" src="{{ item.img_url if item else '' }}" alt="">
+      </div>
+      <div class="form-actions">
+        <a href="{{ url_for('admin_slider') }}" class="btn-cancel">Batal</a>
+        <button type="submit" class="btn-save"><i class="fas fa-save"></i> Simpan</button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}
+{% block extra_js %}<script>previewImage('img_url','img-preview');</script>{% endblock %}

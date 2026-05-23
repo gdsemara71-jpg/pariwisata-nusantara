@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Admin Panel{% endblock %} — CMS Pariwisata</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<aside class="admin-sidebar">
+  <div class="admin-logo">
+    <div style="display:flex;align-items:center;gap:10px">
+      <div class="logo-icon"><i class="fas fa-leaf"></i></div>
+      <div>
+        <div class="logo-title">CMS Pariwisata</div>
+        <div class="logo-sub">Panel Admin</div>
+      </div>
+    </div>
+  </div>
+
+  <ul class="admin-nav">
+    <li class="nav-section-label">Menu Utama</li>
+    <li><a href="{{ url_for('admin_dashboard') }}" class="{{ 'active' if request.endpoint == 'admin_dashboard' }}" data-href="{{ url_for('admin_dashboard') }}">
+      <i class="fas fa-chart-pie"></i> Dashboard
+    </a></li>
+
+    <li class="nav-section-label">Konten</li>
+    <li><a href="{{ url_for('admin_destinasi') }}" class="{{ 'active' if 'destinasi' in request.endpoint }}">
+      <i class="fas fa-mountain"></i> Destinasi
+    </a></li>
+    <li><a href="{{ url_for('admin_event') }}" class="{{ 'active' if 'event' in request.endpoint }}">
+      <i class="fas fa-calendar-alt"></i> Event
+    </a></li>
+    <li><a href="{{ url_for('admin_berita') }}" class="{{ 'active' if 'berita' in request.endpoint }}">
+      <i class="fas fa-newspaper"></i> Berita
+    </a></li>
+    <li><a href="{{ url_for('admin_galeri') }}" class="{{ 'active' if 'galeri' in request.endpoint }}">
+      <i class="fas fa-images"></i> Galeri
+    </a></li>
+    <li><a href="{{ url_for('admin_pengumuman') }}" class="{{ 'active' if 'pengumuman' in request.endpoint }}">
+      <i class="fas fa-bullhorn"></i> Pengumuman
+    </a></li>
+
+    <li class="nav-section-label">Pengaturan</li>
+    <li><a href="{{ url_for('admin_slider') }}" class="{{ 'active' if 'slider' in request.endpoint }}">
+      <i class="fas fa-sliders-h"></i> Hero Slider
+    </a></li>
+  </ul>
+
+  <div class="sidebar-footer">
+    <a href="{{ url_for('admin_logout') }}" class="btn-logout">
+      <i class="fas fa-sign-out-alt"></i> Logout
+    </a>
+  </div>
+</aside>
+
+<!-- MAIN -->
+<div class="admin-main">
+  <div class="admin-topbar">
+    <div class="topbar-left">
+      <button id="sidebar-toggle" style="display:none;background:none;border:none;cursor:pointer;font-size:20px;color:var(--primary)">
+        <i class="fas fa-bars"></i>
+      </button>
+      <span class="topbar-title">{% block page_title %}Dashboard{% endblock %}</span>
+    </div>
+    <div class="topbar-right">
+      <a href="{{ url_for('index') }}" target="_blank" style="display:flex;align-items:center;gap:6px;font-size:13px;color:var(--text-muted);text-decoration:none;padding:6px 12px;border-radius:8px;background:var(--bg);transition:0.3s" title="Lihat website">
+        <i class="fas fa-external-link-alt"></i> Lihat Website
+      </a>
+      <div class="admin-user">
+        <div class="user-avatar"><i class="fas fa-user"></i></div>
+        <span>{{ session.admin_nama or 'Admin' }}</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="admin-content-area">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="flash-container">
+          {% for cat, msg in messages %}
+            <div class="flash flash-{{ cat }}">
+              <i class="fas {{ 'fa-check-circle' if cat == 'success' else ('fa-exclamation-circle' if cat == 'error' else 'fa-info-circle') }}"></i>
+              {{ msg }}
+            </div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    {% block content %}{% endblock %}
+  </div>
+</div>
+
+<script src="{{ url_for('static', filename='js/admin.js') }}"></script>
+{% block extra_js %}{% endblock %}
+</body>
+</html>

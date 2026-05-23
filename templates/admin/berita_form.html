@@ -1,0 +1,46 @@
+{% extends 'admin/base_admin.html' %}
+{% block title %}{{ title }}{% endblock %}{% block page_title %}{{ title }}{% endblock %}
+{% block content %}
+<div class="admin-card">
+  <div class="card-header">
+    <span class="card-title">{{ title }}</span>
+    <a href="{{ url_for('admin_berita') }}" class="btn-cancel"><i class="fas fa-arrow-left"></i> Kembali</a>
+  </div>
+  <div class="card-body">
+    <form method="post">
+      <div class="form-grid">
+        <div class="form-group form-full">
+          <label class="form-label">Judul Berita <span class="required">*</span></label>
+          <input type="text" name="judul" class="form-control" required value="{{ item.judul if item else '' }}" placeholder="Judul berita yang menarik">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Kategori</label>
+          <input type="text" name="kategori" class="form-control" value="{{ item.kategori if item else '' }}" placeholder="Contoh: Prestasi, Infrastruktur, Program">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Penulis</label>
+          <input type="text" name="penulis" class="form-control" value="{{ item.penulis if item else 'Redaksi' }}" placeholder="Nama penulis">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Tanggal</label>
+          <input type="text" name="tanggal" class="form-control" value="{{ item.tanggal if item else '' }}" placeholder="Contoh: 20 Jul 2025">
+        </div>
+        <div class="form-group form-full">
+          <label class="form-label">URL Gambar</label>
+          <input type="url" name="img_url" id="img_url" class="form-control" value="{{ item.img_url if item else '' }}" placeholder="https://...">
+          <img id="img-preview" class="img-preview {{ 'show' if item and item.img_url }}" src="{{ item.img_url if item else '' }}" alt="">
+        </div>
+        <div class="form-group form-full">
+          <label class="form-label">Isi Berita <span class="required">*</span></label>
+          <textarea name="isi" class="form-control form-textarea" style="min-height:200px" required placeholder="Tulis isi berita di sini...">{{ item.isi if item else '' }}</textarea>
+        </div>
+      </div>
+      <div class="form-actions">
+        <a href="{{ url_for('admin_berita') }}" class="btn-cancel">Batal</a>
+        <button type="submit" class="btn-save"><i class="fas fa-save"></i> Simpan</button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}
+{% block extra_js %}<script>previewImage('img_url','img-preview');</script>{% endblock %}

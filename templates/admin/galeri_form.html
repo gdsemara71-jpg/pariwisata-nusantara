@@ -1,0 +1,35 @@
+{% extends 'admin/base_admin.html' %}
+{% block title %}{{ title }}{% endblock %}{% block page_title %}{{ title }}{% endblock %}
+{% block content %}
+<div class="admin-card">
+  <div class="card-header">
+    <span class="card-title">{{ title }}</span>
+    <a href="{{ url_for('admin_galeri') }}" class="btn-cancel"><i class="fas fa-arrow-left"></i> Kembali</a>
+  </div>
+  <div class="card-body">
+    <form method="post">
+      <div class="form-group">
+        <label class="form-label">Judul Foto/Video <span class="required">*</span></label>
+        <input type="text" name="judul" class="form-control" required value="{{ item.judul if item else '' }}" placeholder="Deskripsi singkat foto">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Tipe</label>
+        <select name="tipe" class="form-control">
+          <option value="foto" {{ 'selected' if item and item.tipe == 'foto' }}>Foto</option>
+          <option value="video" {{ 'selected' if item and item.tipe == 'video' }}>Video</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">URL Gambar <span class="required">*</span></label>
+        <input type="url" name="img_url" id="img_url" class="form-control" value="{{ item.img_url if item else '' }}" placeholder="https://...">
+        <img id="img-preview" class="img-preview {{ 'show' if item and item.img_url }}" src="{{ item.img_url if item else '' }}" alt="">
+      </div>
+      <div class="form-actions">
+        <a href="{{ url_for('admin_galeri') }}" class="btn-cancel">Batal</a>
+        <button type="submit" class="btn-save"><i class="fas fa-save"></i> Simpan</button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}
+{% block extra_js %}<script>previewImage('img_url','img-preview');</script>{% endblock %}

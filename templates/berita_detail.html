@@ -1,0 +1,73 @@
+{% extends 'base.html' %}
+{% block title %}{{ item.judul }} — Dinas Pariwisata{% endblock %}
+{% block content %}
+<div class="detail-hero" style="background-image:url('{{ item.img_url }}')">
+  <div class="detail-hero-content">
+    <div class="breadcrumb">
+      <a href="{{ url_for('index') }}">Beranda</a><i class="fas fa-chevron-right"></i>
+      <a href="{{ url_for('berita') }}">Berita</a><i class="fas fa-chevron-right"></i>
+      <span>Detail</span>
+    </div>
+    <h1 style="font-size:clamp(22px,3.5vw,46px);color:#fff;margin-bottom:10px;max-width:800px">{{ item.judul }}</h1>
+    <div style="display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:rgba(255,255,255,0.8)">
+      <span><i class="fas fa-tag"></i> {{ item.kategori }}</span>
+      <span><i class="fas fa-calendar"></i> {{ item.tanggal }}</span>
+      <span><i class="fas fa-user"></i> {{ item.penulis }}</span>
+    </div>
+  </div>
+</div>
+<div class="detail-body">
+  <div class="container">
+    <div class="detail-layout">
+      <div class="detail-content">
+        <h1>{{ item.judul }}</h1>
+        <div class="detail-meta-row">
+          <span class="detail-meta-item"><i class="fas fa-tag"></i> {{ item.kategori }}</span>
+          <span class="detail-meta-item"><i class="fas fa-calendar"></i> {{ item.tanggal }}</span>
+          <span class="detail-meta-item"><i class="fas fa-user"></i> {{ item.penulis }}</span>
+        </div>
+        <div class="detail-text">
+          {% for paragraph in item.isi.split('\n') %}
+            {% if paragraph.strip() %}<p>{{ paragraph }}</p>{% endif %}
+          {% endfor %}
+          <p>Dinas Pariwisata Kabupaten Nusantara terus berkomitmen untuk meningkatkan kualitas pariwisata daerah. Berbagai program dan kebijakan strategis terus dikembangkan untuk mendukung pertumbuhan sektor wisata yang berkelanjutan.</p>
+        </div>
+        {% if lainnya %}
+        <div style="margin-top:48px">
+          <h3 class="related-title">Berita Lainnya</h3>
+          <div class="news-list" style="margin-top:16px">
+            {% for n in lainnya %}
+            <a href="{{ url_for('berita_detail', id=n.id) }}" class="news-item" style="text-decoration:none">
+              <div class="news-item-img" style="background-image:url('{{ n.img_url }}')"></div>
+              <div class="news-item-body">
+                <span class="news-tag">{{ n.kategori }}</span>
+                <h4 class="news-title">{{ n.judul }}</h4>
+                <div class="news-meta"><i class="fas fa-calendar"></i> {{ n.tanggal }}</div>
+              </div>
+            </a>
+            {% endfor %}
+          </div>
+        </div>
+        {% endif %}
+      </div>
+      <div class="detail-sidebar">
+        <div class="sidebar-card">
+          <h3>Info Artikel</h3>
+          <div class="info-list">
+            <div class="info-row"><span>Kategori</span><span>{{ item.kategori }}</span></div>
+            <div class="info-row"><span>Tanggal</span><span>{{ item.tanggal }}</span></div>
+            <div class="info-row"><span>Penulis</span><span>{{ item.penulis }}</span></div>
+          </div>
+        </div>
+        <div class="sidebar-card">
+          <h3>Bagikan</h3>
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <a href="#" style="display:flex;align-items:center;gap:6px;background:#3b5998;color:#fff;padding:8px 14px;border-radius:8px;font-size:13px;text-decoration:none"><i class="fab fa-facebook-f"></i> Facebook</a>
+            <a href="#" style="display:flex;align-items:center;gap:6px;background:#25d366;color:#fff;padding:8px 14px;border-radius:8px;font-size:13px;text-decoration:none"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

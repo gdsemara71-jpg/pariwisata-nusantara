@@ -1,0 +1,70 @@
+{% extends 'base.html' %}
+{% block title %}{{ item.nama }} — Dinas Pariwisata{% endblock %}
+{% block content %}
+<div class="detail-hero" style="background-image:url('{{ item.img_url }}')">
+  <div class="detail-hero-content">
+    <div class="breadcrumb">
+      <a href="{{ url_for('index') }}">Beranda</a><i class="fas fa-chevron-right"></i>
+      <a href="{{ url_for('event') }}">Event</a><i class="fas fa-chevron-right"></i>
+      <span>{{ item.nama }}</span>
+    </div>
+    <h1 style="font-size:clamp(26px,4vw,52px);color:#fff;margin-bottom:10px">{{ item.nama }}</h1>
+    <div style="display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:rgba(255,255,255,0.8)">
+      <span><i class="fas fa-tag"></i> {{ item.kategori }}</span>
+      <span><i class="fas fa-map-marker-alt"></i> {{ item.lokasi }}</span>
+      <span><i class="fas fa-calendar"></i> {{ item.tanggal }}</span>
+    </div>
+  </div>
+</div>
+<div class="detail-body">
+  <div class="container">
+    <div class="detail-layout">
+      <div class="detail-content">
+        <h1>{{ item.nama }}</h1>
+        <div class="detail-meta-row">
+          <span class="detail-meta-item"><i class="fas fa-tag"></i> {{ item.kategori }}</span>
+          <span class="detail-meta-item"><i class="fas fa-calendar"></i> {{ item.tanggal }}</span>
+          <span class="detail-meta-item"><i class="fas fa-map-marker-alt"></i> {{ item.lokasi }}</span>
+        </div>
+        <div class="detail-text">
+          <p>{{ item.deskripsi }}</p>
+          <p>Event ini merupakan bagian dari program tahunan Dinas Pariwisata dalam rangka mempromosikan kekayaan budaya dan potensi wisata Kabupaten Nusantara kepada masyarakat luas.</p>
+        </div>
+        {% if lainnya %}
+        <div style="margin-top:48px">
+          <h3 class="related-title">Event Lainnya</h3>
+          <div class="event-grid" style="margin-top:16px">
+            {% for e in lainnya %}
+            <a href="{{ url_for('event_detail', id=e.id) }}" class="event-card" style="text-decoration:none">
+              <div class="event-date-box"><span class="day">{{ e.hari }}</span><span class="month">{{ e.bulan }}</span></div>
+              <div class="event-cat">{{ e.kategori }}</div>
+              <h3 class="event-title">{{ e.nama }}</h3>
+              <div class="event-meta"><span><i class="fas fa-map-marker-alt"></i> {{ e.lokasi }}</span></div>
+            </a>
+            {% endfor %}
+          </div>
+        </div>
+        {% endif %}
+      </div>
+      <div class="detail-sidebar">
+        <div class="sidebar-card">
+          <h3>Detail Event</h3>
+          <div class="info-list">
+            <div class="info-row"><span>Tanggal</span><span>{{ item.tanggal }}</span></div>
+            <div class="info-row"><span>Lokasi</span><span>{{ item.lokasi }}</span></div>
+            <div class="info-row"><span>Kategori</span><span>{{ item.kategori }}</span></div>
+            <div class="info-row"><span>Status</span><span style="color:var(--green-accent);font-weight:600">Akan Datang</span></div>
+          </div>
+        </div>
+        <div class="sidebar-card">
+          <h3>Bagikan</h3>
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <a href="#" style="display:flex;align-items:center;gap:6px;background:#3b5998;color:#fff;padding:8px 14px;border-radius:8px;font-size:13px;text-decoration:none"><i class="fab fa-facebook-f"></i> Facebook</a>
+            <a href="#" style="display:flex;align-items:center;gap:6px;background:#25d366;color:#fff;padding:8px 14px;border-radius:8px;font-size:13px;text-decoration:none"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

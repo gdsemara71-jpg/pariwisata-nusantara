@@ -1,0 +1,32 @@
+{% extends 'admin/base_admin.html' %}
+{% block title %}Berita{% endblock %}{% block page_title %}Manajemen Berita{% endblock %}
+{% block content %}
+<div class="admin-card">
+  <div class="card-header">
+    <span class="card-title">Data Berita & Artikel</span>
+    <a href="{{ url_for('admin_berita_tambah') }}" class="btn-add"><i class="fas fa-plus"></i> Tambah</a>
+  </div>
+  {% if items %}
+  <table class="admin-table">
+    <thead><tr><th>Foto</th><th>Judul</th><th>Kategori</th><th>Penulis</th><th>Tanggal</th><th>Aksi</th></tr></thead>
+    <tbody>
+      {% for n in items %}
+      <tr>
+        <td><img class="td-img" src="{{ n.img_url }}" onerror="this.style.display='none'"></td>
+        <td><strong>{{ n.judul[:50] }}{% if n.judul|length > 50 %}...{% endif %}</strong></td>
+        <td>{{ n.kategori }}</td>
+        <td>{{ n.penulis }}</td>
+        <td>{{ n.tanggal }}</td>
+        <td><div class="table-actions">
+          <a href="{{ url_for('admin_berita_edit', id=n.id) }}" class="btn-edit"><i class="fas fa-edit"></i> Edit</a>
+          <a href="{{ url_for('admin_berita_hapus', id=n.id) }}" class="btn-del" data-confirm="Hapus berita ini?"><i class="fas fa-trash"></i></a>
+        </div></td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <div class="empty-state"><i class="fas fa-newspaper"></i><h3>Belum ada berita</h3></div>
+  {% endif %}
+</div>
+{% endblock %}

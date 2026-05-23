@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block title %}Galeri — Dinas Pariwisata{% endblock %}
+{% block content %}
+<div class="page-header">
+  <div class="container">
+    <div class="breadcrumb"><a href="{{ url_for('index') }}">Beranda</a><i class="fas fa-chevron-right"></i><span>Galeri</span></div>
+    <h1>Galeri Foto & Video</h1>
+    <p>Koleksi visual keindahan wisata Kabupaten Nusantara</p>
+  </div>
+</div>
+<section class="section">
+  <div class="container">
+    <div class="dest-grid">
+      {% for g in galeri %}
+      <div class="dest-card" onclick="openLightbox('{{ g.img_url }}')" style="cursor:zoom-in">
+        <div class="dest-img" style="background-image:url('{{ g.img_url }}')">
+          <span class="dest-cat">{{ g.tipe|upper }}</span>
+        </div>
+        <div class="dest-body">
+          <h3 class="dest-title" style="font-size:16px">{{ g.judul }}</h3>
+          <button class="link-btn" style="border:none;background:none;cursor:pointer"><i class="fas fa-search-plus"></i> Perbesar</button>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

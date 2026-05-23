@@ -1,0 +1,32 @@
+{% extends 'admin/base_admin.html' %}
+{% block title %}Event{% endblock %}{% block page_title %}Manajemen Event{% endblock %}
+{% block content %}
+<div class="admin-card">
+  <div class="card-header">
+    <span class="card-title">Data Event & Festival</span>
+    <a href="{{ url_for('admin_event_tambah') }}" class="btn-add"><i class="fas fa-plus"></i> Tambah</a>
+  </div>
+  {% if items %}
+  <table class="admin-table">
+    <thead><tr><th>Foto</th><th>Nama Event</th><th>Tanggal</th><th>Lokasi</th><th>Kategori</th><th>Aksi</th></tr></thead>
+    <tbody>
+      {% for e in items %}
+      <tr>
+        <td><img class="td-img" src="{{ e.img_url }}" onerror="this.style.display='none'"></td>
+        <td><strong>{{ e.nama }}</strong></td>
+        <td>{{ e.tanggal }}</td>
+        <td>{{ e.lokasi }}</td>
+        <td>{{ e.kategori }}</td>
+        <td><div class="table-actions">
+          <a href="{{ url_for('admin_event_edit', id=e.id) }}" class="btn-edit"><i class="fas fa-edit"></i> Edit</a>
+          <a href="{{ url_for('admin_event_hapus', id=e.id) }}" class="btn-del" data-confirm="Hapus event ini?"><i class="fas fa-trash"></i></a>
+        </div></td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <div class="empty-state"><i class="fas fa-calendar-alt"></i><h3>Belum ada event</h3></div>
+  {% endif %}
+</div>
+{% endblock %}

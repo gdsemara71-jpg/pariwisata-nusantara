@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Dinas Pariwisata Kabupaten Nusantara{% endblock %}</title>
+  <meta name="description" content="{% block meta_desc %}Portal resmi Dinas Pariwisata Kabupaten Nusantara{% endblock %}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  {% block extra_css %}{% endblock %}
+</head>
+<body>
+
+<!-- ═══ ANNOUNCEMENT BAR ═══ -->
+<div class="announce-bar">
+  <div class="container">
+    <div class="announce-inner">
+      <span class="announce-tag">TERKINI</span>
+      <div class="announce-ticker">
+        <div class="announce-track" id="announce-track">
+          {% for p in pengumuman_ticker %}
+            <span>📢 {{ p.judul }}</span>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ NAVBAR ═══ -->
+<nav class="navbar">
+  <div class="container">
+    <div class="nav-inner">
+      <a href="{{ url_for('index') }}" class="nav-logo">
+        <div class="logo-icon"><i class="fas fa-leaf"></i></div>
+        <div>
+          <div class="logo-title">Dinas Pariwisata</div>
+          <div class="logo-sub">Kabupaten Nusantara</div>
+        </div>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="{{ url_for('index') }}" class="{{ 'active' if request.endpoint == 'index' }}">Beranda</a></li>
+        <li><a href="{{ url_for('destinasi') }}" class="{{ 'active' if request.endpoint in ['destinasi','destinasi_detail'] }}">Destinasi</a></li>
+        <li><a href="{{ url_for('event') }}" class="{{ 'active' if request.endpoint in ['event','event_detail'] }}">Event</a></li>
+        <li><a href="{{ url_for('berita') }}" class="{{ 'active' if request.endpoint in ['berita','berita_detail'] }}">Berita</a></li>
+        <li><a href="{{ url_for('galeri') }}" class="{{ 'active' if request.endpoint == 'galeri' }}">Galeri</a></li>
+        <li><a href="{{ url_for('pengumuman') }}" class="{{ 'active' if request.endpoint == 'pengumuman' }}">Pengumuman</a></li>
+      </ul>
+
+      <div style="display:flex;align-items:center;gap:10px">
+        <a href="{{ url_for('admin_login') }}" class="btn-admin">
+          <i class="fas fa-user-shield"></i> Admin
+        </a>
+        <div class="hamburger" id="nav-toggle">
+          <span></span><span></span><span></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile Nav -->
+<div style="display:none;position:fixed;inset:0;background:var(--primary);z-index:1000;flex-direction:column;align-items:center;justify-content:center;gap:20px" id="mobile-nav">
+  <button style="position:absolute;top:24px;right:24px;color:#fff;font-size:28px;cursor:pointer;background:none;border:none" id="mobile-nav-close"><i class="fas fa-times"></i></button>
+  <a href="{{ url_for('index') }}" style="font-family:'Cormorant Garamond',serif;font-size:32px;font-weight:700;color:#fff;text-decoration:none">Beranda</a>
+  <a href="{{ url_for('destinasi') }}" style="font-family:'Cormorant Garamond',serif;font-size:32px;font-weight:700;color:#fff;text-decoration:none">Destinasi</a>
+  <a href="{{ url_for('event') }}" style="font-family:'Cormorant Garamond',serif;font-size:32px;font-weight:700;color:#fff;text-decoration:none">Event</a>
+  <a href="{{ url_for('berita') }}" style="font-family:'Cormorant Garamond',serif;font-size:32px;font-weight:700;color:#fff;text-decoration:none">Berita</a>
+  <a href="{{ url_for('galeri') }}" style="font-family:'Cormorant Garamond',serif;font-size:32px;font-weight:700;color:#fff;text-decoration:none">Galeri</a>
+  <a href="{{ url_for('pengumuman') }}" style="font-family:'Cormorant Garamond',serif;font-size:32px;font-weight:700;color:#fff;text-decoration:none">Pengumuman</a>
+</div>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    <div class="container flash-msgs">
+      {% for cat, msg in messages %}
+        <div class="flash flash-{{ cat }}">
+          <i class="fas {{ 'fa-check-circle' if cat == 'success' else 'fa-exclamation-circle' }}"></i>
+          {{ msg }}
+        </div>
+      {% endfor %}
+    </div>
+  {% endif %}
+{% endwith %}
+
+{% block content %}{% endblock %}
+
+<!-- ═══ FOOTER ═══ -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a href="{{ url_for('index') }}" class="nav-logo" style="margin-bottom:0">
+          <div class="logo-icon"><i class="fas fa-leaf"></i></div>
+          <div>
+            <div class="logo-title" style="color:#fff;font-size:18px">Dinas Pariwisata</div>
+            <div class="logo-sub" style="color:rgba(255,255,255,0.5)">Kabupaten Nusantara</div>
+          </div>
+        </a>
+        <p class="footer-desc">Mempromosikan potensi pariwisata dan budaya Kabupaten Nusantara menuju destinasi unggulan nasional.</p>
+        <div class="footer-socials">
+          <a href="#" class="social-btn"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="social-btn"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="social-btn"><i class="fab fa-youtube"></i></a>
+          <a href="#" class="social-btn"><i class="fab fa-tiktok"></i></a>
+        </div>
+      </div>
+      <div>
+        <h4 class="footer-heading">Navigasi</h4>
+        <ul class="footer-links">
+          <li><a href="{{ url_for('index') }}">Beranda</a></li>
+          <li><a href="{{ url_for('destinasi') }}">Destinasi Wisata</a></li>
+          <li><a href="{{ url_for('event') }}">Event & Festival</a></li>
+          <li><a href="{{ url_for('berita') }}">Berita</a></li>
+          <li><a href="{{ url_for('galeri') }}">Galeri</a></li>
+          <li><a href="{{ url_for('pengumuman') }}">Pengumuman</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="footer-heading">Layanan</h4>
+        <ul class="footer-links">
+          <li><a href="#">Perizinan Usaha</a></li>
+          <li><a href="#">Panduan Wisatawan</a></li>
+          <li><a href="#">Peta Wisata</a></li>
+          <li><a href="#">Kalender Event</a></li>
+          <li><a href="#">Laporan Tahunan</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="footer-heading">Kontak</h4>
+        <div class="footer-contact">
+          <div class="item"><i class="fas fa-map-marker-alt"></i><span>Jl. Merdeka No. 1, Nusantara, 12345</span></div>
+          <div class="item"><i class="fas fa-phone"></i><span>(021) 1234-5678</span></div>
+          <div class="item"><i class="fas fa-envelope"></i><span>info@pariwisatanusantara.go.id</span></div>
+          <div class="item"><i class="fas fa-clock"></i><span>Sen–Jum, 08.00–16.00 WIB</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div style="border-top:1px solid rgba(255,255,255,0.1)">
+    <div class="container">
+      <div class="footer-bottom">
+        <span>© 2025 Dinas Pariwisata Kabupaten Nusantara. Hak Cipta Dilindungi.</span>
+        <span>Dibuat oleh Bidang Teknologi Informasi</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox">
+  <button class="lightbox-close" onclick="closeLightbox()"><i class="fas fa-times"></i></button>
+  <img id="lightbox-img" src="" alt="">
+</div>
+
+<!-- Scroll to Top -->
+<button id="scroll-top"><i class="fas fa-chevron-up"></i></button>
+
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+{% block extra_js %}{% endblock %}
+
+<script>
+// Mobile nav display toggle
+document.getElementById('nav-toggle').addEventListener('click', () => {
+  const mn = document.getElementById('mobile-nav');
+  mn.style.display = mn.style.display === 'flex' ? 'none' : 'flex';
+  document.body.style.overflow = mn.style.display === 'flex' ? 'hidden' : '';
+});
+document.getElementById('mobile-nav-close').addEventListener('click', () => {
+  document.getElementById('mobile-nav').style.display = 'none';
+  document.body.style.overflow = '';
+});
+</script>
+</body>
+</html>

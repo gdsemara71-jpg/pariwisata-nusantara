@@ -1,0 +1,30 @@
+{% extends 'admin/base_admin.html' %}
+{% block title %}Pengumuman{% endblock %}{% block page_title %}Manajemen Pengumuman{% endblock %}
+{% block content %}
+<div class="admin-card">
+  <div class="card-header">
+    <span class="card-title">Data Pengumuman</span>
+    <a href="{{ url_for('admin_pengumuman_tambah') }}" class="btn-add"><i class="fas fa-plus"></i> Tambah</a>
+  </div>
+  {% if items %}
+  <table class="admin-table">
+    <thead><tr><th>Judul</th><th>Tipe</th><th>Tanggal</th><th>Aksi</th></tr></thead>
+    <tbody>
+      {% for p in items %}
+      <tr>
+        <td><strong>{{ p.judul[:60] }}{% if p.judul|length > 60 %}...{% endif %}</strong></td>
+        <td><span class="badge badge-{{ p.tipe }}">{{ p.tipe|upper }}</span></td>
+        <td>{{ p.tanggal }}</td>
+        <td><div class="table-actions">
+          <a href="{{ url_for('admin_pengumuman_edit', id=p.id) }}" class="btn-edit"><i class="fas fa-edit"></i> Edit</a>
+          <a href="{{ url_for('admin_pengumuman_hapus', id=p.id) }}" class="btn-del" data-confirm="Hapus pengumuman ini?"><i class="fas fa-trash"></i></a>
+        </div></td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <div class="empty-state"><i class="fas fa-bullhorn"></i><h3>Belum ada pengumuman</h3></div>
+  {% endif %}
+</div>
+{% endblock %}

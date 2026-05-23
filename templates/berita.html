@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block title %}Berita — Dinas Pariwisata{% endblock %}
+{% block content %}
+<div class="page-header">
+  <div class="container">
+    <div class="breadcrumb"><a href="{{ url_for('index') }}">Beranda</a><i class="fas fa-chevron-right"></i><span>Berita</span></div>
+    <h1>Berita & Artikel</h1>
+    <p>Informasi terbaru seputar pariwisata dan budaya daerah</p>
+  </div>
+</div>
+<section class="section">
+  <div class="container">
+    <div class="dest-grid">
+      {% for n in berita %}
+      <a href="{{ url_for('berita_detail', id=n.id) }}" class="dest-card" style="text-decoration:none;color:inherit">
+        <div class="dest-img" style="background-image:url('{{ n.img_url }}')">
+          <span class="dest-cat">{{ n.kategori }}</span>
+        </div>
+        <div class="dest-body">
+          <h3 class="dest-title">{{ n.judul }}</h3>
+          <p class="dest-desc">{{ n.isi }}</p>
+          <div class="dest-footer">
+            <div class="news-meta"><i class="fas fa-calendar"></i> {{ n.tanggal }}</div>
+            <span class="link-btn">Baca <i class="fas fa-arrow-right"></i></span>
+          </div>
+        </div>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

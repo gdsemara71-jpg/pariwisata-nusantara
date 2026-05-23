@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block title %}Event & Festival — Dinas Pariwisata{% endblock %}
+{% block content %}
+<div class="page-header">
+  <div class="container">
+    <div class="breadcrumb"><a href="{{ url_for('index') }}">Beranda</a><i class="fas fa-chevron-right"></i><span>Event & Festival</span></div>
+    <h1>Event & Festival</h1>
+    <p>Agenda lengkap kegiatan pariwisata Kabupaten Nusantara</p>
+  </div>
+</div>
+<section class="section events-section">
+  <div class="container">
+    <div class="event-grid">
+      {% for e in events %}
+      <a href="{{ url_for('event_detail', id=e.id) }}" class="event-card" style="text-decoration:none">
+        <div class="event-date-box">
+          <span class="day">{{ e.hari }}</span>
+          <span class="month">{{ e.bulan }}</span>
+        </div>
+        <div class="event-cat">{{ e.kategori }}</div>
+        <h3 class="event-title">{{ e.nama }}</h3>
+        <p class="event-desc">{{ e.deskripsi }}</p>
+        <div class="event-meta">
+          <span><i class="fas fa-map-marker-alt"></i> {{ e.lokasi }}</span>
+          <span><i class="fas fa-calendar"></i> {{ e.tanggal }}</span>
+        </div>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

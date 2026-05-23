@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+{% block title %}Destinasi Wisata — Dinas Pariwisata Kabupaten Nusantara{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div class="container">
+    <div class="breadcrumb">
+      <a href="{{ url_for('index') }}">Beranda</a>
+      <i class="fas fa-chevron-right"></i>
+      <span>Destinasi Wisata</span>
+    </div>
+    <h1>Destinasi Wisata</h1>
+    <p>Temukan destinasi impian Anda di Kabupaten Nusantara</p>
+  </div>
+</div>
+
+<section class="section">
+  <div class="container">
+    <form class="filter-bar" method="get">
+      <div class="search-wrap">
+        <i class="fas fa-search"></i>
+        <input type="text" name="q" id="dest-search" class="search-input" placeholder="Cari destinasi..." value="{{ q }}">
+      </div>
+      <select name="kategori" class="filter-select" onchange="this.form.submit()">
+        <option value="">Semua Kategori</option>
+        {% for k in kategori_list %}
+          <option value="{{ k[0] }}" {{ 'selected' if kat == k[0] }}>{{ k[0] }}</option>
+        {% endfor %}
+      </select>
+    </form>
+
+    {% if destinasi %}
+    <div class="dest-grid">
+      {% for d in destinasi %}
+      <a href="{{ url_for('destinasi_detail', id=d.id) }}" class="dest-card" style="text-decoration:none;color:inherit">
+        <div class="dest-img" style="background-image:url('{{ d.img_url }}')">
+          <span class="dest-cat">{{ d.kategori }}</span>
+          <span class="dest-rating"><i class="fas fa-star"></i> {{ d.rating }}</span>
+        </div>
+        <div class="dest-body">
+          <h3 class="dest-title">{{ d.nama }}</h3>
+          <div class="dest-loc"><i class="fas fa-map-marker-alt"></i> {{ d.lokasi }}</div>
+          <p class="dest-desc">{{ d.deskripsi }}</p>
+          <div class="dest-footer">
+            <div class="dest-price">{{ d.harga }} <small>/ orang</small></div>
+            <span class="link-btn">Detail <i class="fas fa-arrow-right"></i></span>
+          </div>
+        </div>
+      </a>
+      {% endfor %}
+    </div>
+    {% else %}
+    <div style="text-align:center;padding:60px 20px;color:var(--text-muted)">
+      <i class="fas fa-mountain" style="font-size:48px;opacity:0.3;display:block;margin-bottom:16px"></i>
+      <h3 style="font-size:22px;color:var(--text);margin-bottom:8px">Destinasi tidak ditemukan</h3>
+      <p>Coba gunakan kata kunci atau filter yang berbeda.</p>
+    </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

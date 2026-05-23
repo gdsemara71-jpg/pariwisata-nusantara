@@ -1,0 +1,31 @@
+{% extends 'admin/base_admin.html' %}
+{% block title %}Hero Slider{% endblock %}{% block page_title %}Manajemen Hero Slider{% endblock %}
+{% block content %}
+<div class="admin-card">
+  <div class="card-header">
+    <span class="card-title">Data Hero Slider</span>
+    <a href="{{ url_for('admin_slider_tambah') }}" class="btn-add"><i class="fas fa-plus"></i> Tambah</a>
+  </div>
+  {% if items %}
+  <table class="admin-table">
+    <thead><tr><th>Foto</th><th>Teks Atas</th><th>Subtitle</th><th>Urutan</th><th>Aksi</th></tr></thead>
+    <tbody>
+      {% for s in items %}
+      <tr>
+        <td><img class="td-img" src="{{ s.img_url }}" onerror="this.style.display='none'"></td>
+        <td>{{ s.judul }}</td>
+        <td>{{ s.subtitle|striptags }}</td>
+        <td>{{ s.urutan }}</td>
+        <td><div class="table-actions">
+          <a href="{{ url_for('admin_slider_edit', id=s.id) }}" class="btn-edit"><i class="fas fa-edit"></i> Edit</a>
+          <a href="{{ url_for('admin_slider_hapus', id=s.id) }}" class="btn-del" data-confirm="Hapus slide ini?"><i class="fas fa-trash"></i></a>
+        </div></td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <div class="empty-state"><i class="fas fa-sliders-h"></i><h3>Belum ada slide</h3></div>
+  {% endif %}
+</div>
+{% endblock %}

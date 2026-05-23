@@ -1,0 +1,64 @@
+{% extends 'admin/base_admin.html' %}
+{% block title %}{{ title }}{% endblock %}
+{% block page_title %}{{ title }}{% endblock %}
+{% block content %}
+<div class="admin-card">
+  <div class="card-header">
+    <span class="card-title">{{ title }}</span>
+    <a href="{{ url_for('admin_destinasi') }}" class="btn-cancel"><i class="fas fa-arrow-left"></i> Kembali</a>
+  </div>
+  <div class="card-body">
+    <form method="post">
+      <div class="form-grid">
+        <div class="form-group">
+          <label class="form-label">Nama Destinasi <span class="required">*</span></label>
+          <input type="text" name="nama" class="form-control" required value="{{ item.nama if item else '' }}" placeholder="Contoh: Pantai Sunriea Indah">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Kategori</label>
+          <select name="kategori" class="form-control">
+            {% for k in ['Alam','Budaya','Bahari','Petualangan','Religi'] %}
+            <option value="{{ k }}" {{ 'selected' if item and item.kategori == k }}>{{ k }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Lokasi</label>
+          <input type="text" name="lokasi" class="form-control" value="{{ item.lokasi if item else '' }}" placeholder="Contoh: Kec. Pesisir Barat">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Harga Tiket</label>
+          <input type="text" name="harga" class="form-control" value="{{ item.harga if item else '' }}" placeholder="Contoh: Rp 15.000">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Rating (1.0 – 5.0)</label>
+          <input type="number" name="rating" class="form-control" step="0.1" min="1" max="5" value="{{ item.rating if item else '4.5' }}">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Jam Buka</label>
+          <input type="text" name="buka" class="form-control" value="{{ item.buka if item else '' }}" placeholder="Contoh: 06.00–18.00 WIB">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Telepon</label>
+          <input type="text" name="telp" class="form-control" value="{{ item.telp if item else '' }}" placeholder="(021) 000-0000">
+        </div>
+        <div class="form-group form-full">
+          <label class="form-label">URL Gambar <span class="required">*</span></label>
+          <input type="url" name="img_url" id="img_url" class="form-control" value="{{ item.img_url if item else '' }}" placeholder="https://...">
+          <p class="form-hint">Gunakan URL gambar dari Unsplash, Google Drive, atau server lokal Anda.</p>
+          <img id="img-preview" class="img-preview {{ 'show' if item and item.img_url }}" src="{{ item.img_url if item else '' }}" alt="Preview">
+        </div>
+        <div class="form-group form-full">
+          <label class="form-label">Deskripsi <span class="required">*</span></label>
+          <textarea name="deskripsi" class="form-control form-textarea" required placeholder="Deskripsikan destinasi wisata ini...">{{ item.deskripsi if item else '' }}</textarea>
+        </div>
+      </div>
+      <div class="form-actions">
+        <a href="{{ url_for('admin_destinasi') }}" class="btn-cancel">Batal</a>
+        <button type="submit" class="btn-save"><i class="fas fa-save"></i> Simpan</button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}
+{% block extra_js %}<script>previewImage('img_url','img-preview');</script>{% endblock %}

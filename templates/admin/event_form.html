@@ -1,0 +1,54 @@
+{% extends 'admin/base_admin.html' %}
+{% block title %}{{ title }}{% endblock %}{% block page_title %}{{ title }}{% endblock %}
+{% block content %}
+<div class="admin-card">
+  <div class="card-header">
+    <span class="card-title">{{ title }}</span>
+    <a href="{{ url_for('admin_event') }}" class="btn-cancel"><i class="fas fa-arrow-left"></i> Kembali</a>
+  </div>
+  <div class="card-body">
+    <form method="post">
+      <div class="form-grid">
+        <div class="form-group form-full">
+          <label class="form-label">Nama Event <span class="required">*</span></label>
+          <input type="text" name="nama" class="form-control" required value="{{ item.nama if item else '' }}" placeholder="Nama event atau festival">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Kategori</label>
+          <input type="text" name="kategori" class="form-control" value="{{ item.kategori if item else '' }}" placeholder="Contoh: Festival, Olahraga, Seni">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Tanggal Lengkap</label>
+          <input type="text" name="tanggal" class="form-control" value="{{ item.tanggal if item else '' }}" placeholder="Contoh: 15 Agustus 2025">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Tanggal (angka saja)</label>
+          <input type="text" name="hari" class="form-control" maxlength="2" value="{{ item.hari if item else '' }}" placeholder="15">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Bulan (singkatan)</label>
+          <input type="text" name="bulan" class="form-control" maxlength="3" value="{{ item.bulan if item else '' }}" placeholder="AGU">
+        </div>
+        <div class="form-group form-full">
+          <label class="form-label">Lokasi</label>
+          <input type="text" name="lokasi" class="form-control" value="{{ item.lokasi if item else '' }}" placeholder="Lokasi penyelenggaraan">
+        </div>
+        <div class="form-group form-full">
+          <label class="form-label">URL Gambar</label>
+          <input type="url" name="img_url" id="img_url" class="form-control" value="{{ item.img_url if item else '' }}" placeholder="https://...">
+          <img id="img-preview" class="img-preview {{ 'show' if item and item.img_url }}" src="{{ item.img_url if item else '' }}" alt="">
+        </div>
+        <div class="form-group form-full">
+          <label class="form-label">Deskripsi</label>
+          <textarea name="deskripsi" class="form-control form-textarea">{{ item.deskripsi if item else '' }}</textarea>
+        </div>
+      </div>
+      <div class="form-actions">
+        <a href="{{ url_for('admin_event') }}" class="btn-cancel">Batal</a>
+        <button type="submit" class="btn-save"><i class="fas fa-save"></i> Simpan</button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}
+{% block extra_js %}<script>previewImage('img_url','img-preview');</script>{% endblock %}

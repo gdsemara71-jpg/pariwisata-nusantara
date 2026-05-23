@@ -1,0 +1,88 @@
+{% extends 'admin/base_admin.html' %}
+{% block title %}Dashboard{% endblock %}
+{% block page_title %}Dashboard{% endblock %}
+
+{% block content %}
+<!-- STAT CARDS -->
+<div class="stat-grid">
+  <div class="stat-card">
+    <div class="stat-icon si-green"><i class="fas fa-mountain"></i></div>
+    <div><div class="stat-num">{{ stats.destinasi }}</div><div class="stat-lbl">Destinasi</div></div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-icon si-gold"><i class="fas fa-calendar-alt"></i></div>
+    <div><div class="stat-num">{{ stats.event }}</div><div class="stat-lbl">Event</div></div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-icon si-blue"><i class="fas fa-newspaper"></i></div>
+    <div><div class="stat-num">{{ stats.berita }}</div><div class="stat-lbl">Berita</div></div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-icon si-purple"><i class="fas fa-images"></i></div>
+    <div><div class="stat-num">{{ stats.galeri }}</div><div class="stat-lbl">Galeri</div></div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-icon si-red"><i class="fas fa-bullhorn"></i></div>
+    <div><div class="stat-num">{{ stats.pengumuman }}</div><div class="stat-lbl">Pengumuman</div></div>
+  </div>
+</div>
+
+<!-- DASHBOARD GRID -->
+<div class="dashboard-grid">
+  <!-- Recent Berita -->
+  <div class="admin-card">
+    <div class="card-header">
+      <span class="card-title">Berita Terbaru</span>
+      <a href="{{ url_for('admin_berita') }}" class="btn-add"><i class="fas fa-plus"></i> Tambah</a>
+    </div>
+    <div class="card-body" style="padding:0">
+      <div class="recent-list" style="padding:0 24px">
+        {% for n in berita_terbaru %}
+        <div class="recent-item">
+          <div class="recent-icon si-blue" style="background:rgba(41,128,185,0.1)">
+            <i class="fas fa-newspaper" style="color:#2980B9"></i>
+          </div>
+          <div class="recent-info">
+            <div class="recent-title">{{ n.judul[:60] }}{% if n.judul|length > 60 %}...{% endif %}</div>
+            <div class="recent-meta">{{ n.kategori }} · {{ n.penulis }}</div>
+          </div>
+          <div class="recent-time">{{ n.tanggal }}</div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+
+  <!-- Quick Links -->
+  <div class="admin-card">
+    <div class="card-header">
+      <span class="card-title">Aksi Cepat</span>
+    </div>
+    <div class="card-body">
+      <div class="quick-links">
+        <a href="{{ url_for('admin_destinasi_tambah') }}" class="quick-link">
+          <i class="fas fa-mountain"></i> Tambah Destinasi Baru
+        </a>
+        <a href="{{ url_for('admin_event_tambah') }}" class="quick-link">
+          <i class="fas fa-calendar-plus"></i> Buat Event Baru
+        </a>
+        <a href="{{ url_for('admin_berita_tambah') }}" class="quick-link">
+          <i class="fas fa-edit"></i> Tulis Berita
+        </a>
+        <a href="{{ url_for('admin_galeri_tambah') }}" class="quick-link">
+          <i class="fas fa-image"></i> Upload Galeri
+        </a>
+        <a href="{{ url_for('admin_pengumuman_tambah') }}" class="quick-link">
+          <i class="fas fa-bullhorn"></i> Buat Pengumuman
+        </a>
+        <a href="{{ url_for('admin_slider_tambah') }}" class="quick-link">
+          <i class="fas fa-sliders-h"></i> Kelola Hero Slider
+        </a>
+        <a href="{{ url_for('index') }}" target="_blank" class="quick-link" style="color:var(--green-accent)">
+          <i class="fas fa-external-link-alt"></i> Lihat Website
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

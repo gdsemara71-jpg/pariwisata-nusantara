@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block title %}Pengumuman — Dinas Pariwisata{% endblock %}
+{% block content %}
+<div class="page-header">
+  <div class="container">
+    <div class="breadcrumb"><a href="{{ url_for('index') }}">Beranda</a><i class="fas fa-chevron-right"></i><span>Pengumuman</span></div>
+    <h1>Pengumuman</h1>
+    <p>Informasi resmi dan penting dari Dinas Pariwisata</p>
+  </div>
+</div>
+<section class="section peng-bg">
+  <div class="container">
+    <div class="peng-list">
+      {% for p in pengumuman %}
+      <div class="peng-item">
+        <div class="peng-icon {{ 'penting' if p.tipe == 'penting' }}">
+          <i class="fas {{ 'fa-exclamation-triangle' if p.tipe == 'penting' else ('fa-bell' if p.tipe == 'baru' else 'fa-info-circle') }}"></i>
+        </div>
+        <div class="peng-content">
+          <div class="peng-header">
+            <span class="peng-title">{{ p.judul }}</span>
+            <span class="badge badge-{{ p.tipe }}">{{ p.tipe|upper }}</span>
+          </div>
+          <p class="peng-desc">{{ p.deskripsi }}</p>
+          <span class="peng-date"><i class="fas fa-calendar"></i> {{ p.tanggal }}</span>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}
