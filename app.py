@@ -13,7 +13,7 @@ import os
 
 # ─── APP CONFIG ────────────────────────────────────────────────────────────────
 app = Flask(__name__)
-app.config['SECRET_KEY'] = 'pariwisata-nusantara-secret-2025'
+app.config['SECRET_KEY'] = os.environ.get('SECRET_KEY', 'pariwisata-nusantara-secret-2025')
 app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///' + os.path.join('/tmp', 'pariwisata.db')
 app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
 app.config['UPLOAD_FOLDER'] = 'static/img/uploads'
@@ -75,7 +75,7 @@ class Berita(db.Model):
 class Galeri(db.Model):
     id      = db.Column(db.Integer, primary_key=True)
     judul   = db.Column(db.String(200), nullable=False)
-    tipe    = db.Column(db.String(20), default='foto')   # foto | video
+    tipe    = db.Column(db.String(20), default='foto')
     img_url = db.Column(db.String(500))
     aktif   = db.Column(db.Boolean, default=True)
     created = db.Column(db.DateTime, default=datetime.utcnow)
@@ -84,7 +84,7 @@ class Galeri(db.Model):
 class Pengumuman(db.Model):
     id        = db.Column(db.Integer, primary_key=True)
     judul     = db.Column(db.String(300), nullable=False)
-    tipe      = db.Column(db.String(20), default='info')  # info | penting | baru
+    tipe      = db.Column(db.String(20), default='info')
     deskripsi = db.Column(db.Text)
     tanggal   = db.Column(db.String(100))
     aktif     = db.Column(db.Boolean, default=True)
@@ -141,7 +141,7 @@ def destinasi():
 
 @app.route('/destinasi/<int:id>')
 def destinasi_detail(id):
-    item   = Destinasi.query.get_or_404(id)
+    item    = Destinasi.query.get_or_404(id)
     lainnya = Destinasi.query.filter(Destinasi.id != id, Destinasi.aktif == True).limit(3).all()
     return render_template('destinasi_detail.html', item=item, lainnya=lainnya)
 
@@ -154,15 +154,15 @@ def event():
 
 @app.route('/event/<int:id>')
 def event_detail(id):
-    item = Event.query.get_or_404(id)
+    item    = Event.query.get_or_404(id)
     lainnya = Event.query.filter(Event.id != id, Event.aktif == True).limit(3).all()
     return render_template('event_detail.html', item=item, lainnya=lainnya)
 
 
 @app.route('/berita')
 def berita():
-    kat   = request.args.get('kategori', '')
-    qry   = Berita.query.filter_by(aktif=True).order_by(Berita.created.desc())
+    kat  = request.args.get('kategori', '')
+    qry  = Berita.query.filter_by(aktif=True).order_by(Berita.created.desc())
     if kat:
         qry = qry.filter_by(kategori=kat)
     items = qry.all()
@@ -188,7 +188,6 @@ def pengumuman():
     return render_template('pengumuman.html', pengumuman=items)
 
 
-# ─── API ENDPOINTS ──────────────────────────────────────────────────────────────
 @app.route('/api/pengumuman')
 def api_pengumuman():
     items = Pengumuman.query.filter_by(aktif=True).all()
@@ -497,27 +496,27 @@ def seed_database():
     destinasi_data = [
         Destinasi(nama='Pantai Sunriea Indah', kategori='Bahari', lokasi='Kec. Pesisir Barat',
                   harga='Rp 15.000', rating=4.8, buka='06.00–18.00 WIB', telp='(021) 111-2222',
-                  deskripsi='Pantai eksotis dengan pasir putih halus dan air jernih kehijauan. Matahari terbenam di sini adalah salah satu yang terindah di Nusantara. Tersedia berbagai fasilitas lengkap untuk wisatawan.',
+                  deskripsi='Pantai eksotis dengan pasir putih halus dan air jernih kehijauan.',
                   img_url='https://images.unsplash.com/photo-1518548419970-58e3b4079ab2?w=600&q=80'),
         Destinasi(nama='Candi Ananta Raya', kategori='Budaya', lokasi='Kec. Tengah',
                   harga='Rp 25.000', rating=4.9, buka='07.00–17.00 WIB', telp='(021) 333-4444',
-                  deskripsi='Kompleks candi bersejarah peninggalan abad ke-12 yang memukau. Arsitektur batu andesit yang megah dengan ukiran relief khas Jawa kuno menjadi daya tarik utama bagi pecinta sejarah dan budaya.',
+                  deskripsi='Kompleks candi bersejarah peninggalan abad ke-12 yang memukau.',
                   img_url='https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=600&q=80'),
         Destinasi(nama='Gunung Semeru Kecil', kategori='Petualangan', lokasi='Kec. Pegunungan',
                   harga='Rp 30.000', rating=4.7, buka='Setiap Hari', telp='(021) 555-6666',
-                  deskripsi='Jalur pendakian menantang dengan pemandangan panorama pegunungan yang menakjubkan. Cocok bagi para pendaki pemula hingga berpengalaman.',
+                  deskripsi='Jalur pendakian menantang dengan pemandangan panorama yang menakjubkan.',
                   img_url='https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600&q=80'),
         Destinasi(nama='Danau Biru Pesona', kategori='Alam', lokasi='Kec. Utara',
                   harga='Gratis', rating=4.6, buka='06.00–17.00 WIB', telp='-',
-                  deskripsi='Danau vulkanik dengan warna air kebiruan yang memesona. Dikelilingi hutan pinus lebat dengan udara sejuk dan segar.',
+                  deskripsi='Danau vulkanik dengan warna air kebiruan yang memesona.',
                   img_url='https://images.unsplash.com/photo-1552733407-5d5c46c3bb3b?w=600&q=80'),
         Destinasi(nama='Desa Wisata Tenun', kategori='Budaya', lokasi='Kec. Selatan',
                   harga='Rp 10.000', rating=4.5, buka='08.00–16.00 WIB', telp='(021) 777-8888',
-                  deskripsi='Desa tradisional penghasil kain tenun ikat khas daerah. Pengunjung dapat belajar langsung cara menenun dan membeli produk kerajinan lokal.',
+                  deskripsi='Desa tradisional penghasil kain tenun ikat khas daerah.',
                   img_url='https://images.unsplash.com/photo-1504214208698-ea1916a2195a?w=600&q=80'),
         Destinasi(nama='Goa Kristal Permata', kategori='Alam', lokasi='Kec. Timur',
                   harga='Rp 20.000', rating=4.7, buka='08.00–16.00 WIB', telp='(021) 999-0000',
-                  deskripsi='Goa stalaktit dan stalagmit dengan formasi kristal alami yang berkilauan. Terdapat sungai bawah tanah yang dapat dijelajahi dengan perahu karet.',
+                  deskripsi='Goa stalaktit dengan formasi kristal alami yang berkilauan.',
                   img_url='https://images.unsplash.com/photo-1544735716-ea4e08dac5e2?w=600&q=80'),
     ]
     db.session.add_all(destinasi_data)
@@ -525,19 +524,19 @@ def seed_database():
     events_data = [
         Event(nama='Festival Budaya Nusantara 2025', kategori='Festival', tanggal='15 Agustus 2025',
               hari='15', bulan='AGU', lokasi='Alun-alun Kota',
-              deskripsi='Festival tahunan terbesar yang menampilkan kekayaan seni dan budaya lokal selama 5 hari penuh.',
+              deskripsi='Festival tahunan terbesar menampilkan kekayaan seni dan budaya lokal.',
               img_url='https://images.unsplash.com/photo-1518548419970-58e3b4079ab2?w=600&q=80'),
         Event(nama='Lomba Perahu Naga', kategori='Olahraga', tanggal='22 Agustus 2025',
               hari='22', bulan='AGU', lokasi='Danau Biru Pesona',
-              deskripsi='Kompetisi perahu naga yang meriah dengan peserta dari seluruh penjuru kabupaten.',
+              deskripsi='Kompetisi perahu naga yang meriah dengan peserta dari seluruh kabupaten.',
               img_url='https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=600&q=80'),
         Event(nama='Pameran Foto Wisata', kategori='Seni', tanggal='1 Sep 2025',
               hari='01', bulan='SEP', lokasi='Gedung Kesenian',
-              deskripsi='Pameran foto karya fotografer lokal dan nasional mengabadikan keindahan Nusantara.',
+              deskripsi='Pameran foto karya fotografer lokal dan nasional.',
               img_url='https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600&q=80'),
         Event(nama='Jambore Kuliner Daerah', kategori='Kuliner', tanggal='10 Sep 2025',
               hari='10', bulan='SEP', lokasi='Taman Kota',
-              deskripsi='Pameran dan lomba masak antar kecamatan menampilkan ratusan jenis masakan tradisional.',
+              deskripsi='Pameran dan lomba masak antar kecamatan.',
               img_url='https://images.unsplash.com/photo-1552733407-5d5c46c3bb3b?w=600&q=80'),
     ]
     db.session.add_all(events_data)
@@ -545,19 +544,19 @@ def seed_database():
     berita_data = [
         Berita(judul='Kabupaten Nusantara Raih Penghargaan Wisata Halal Terbaik',
                kategori='Prestasi', tanggal='20 Jul 2025',
-               isi='Dinas Pariwisata Kabupaten Nusantara berhasil meraih penghargaan bergengsi dalam ajang Indonesia Halal Tourism Award 2025.',
+               isi='Dinas Pariwisata berhasil meraih penghargaan dalam ajang Indonesia Halal Tourism Award 2025.',
                img_url='https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?w=600&q=80'),
         Berita(judul='Pembangunan Jalan Wisata Pantai Sunriea Dimulai',
                kategori='Infrastruktur', tanggal='18 Jul 2025',
-               isi='Pemerintah Kabupaten Nusantara resmi memulai pembangunan jalan akses wisata sepanjang 12 kilometer senilai Rp 45 miliar.',
+               isi='Pembangunan jalan akses wisata sepanjang 12 kilometer senilai Rp 45 miliar resmi dimulai.',
                img_url='https://images.unsplash.com/photo-1544735716-ea4e08dac5e2?w=600&q=80'),
         Berita(judul='5 Destinasi Baru Dibuka untuk Umum',
                kategori='Informasi', tanggal='15 Jul 2025',
-               isi='Dinas Pariwisata resmi membuka lima destinasi wisata baru yang tersebar di berbagai kecamatan dilengkapi fasilitas modern.',
+               isi='Lima destinasi wisata baru dibuka dilengkapi fasilitas modern dan ramah disabilitas.',
                img_url='https://images.unsplash.com/photo-1566438480900-0609be27a4be?w=600&q=80'),
         Berita(judul='Pelatihan Pemandu Wisata Lokal Dibuka',
                kategori='Program', tanggal='10 Jul 2025',
-               isi='Program pelatihan dan sertifikasi pemandu wisata lokal dibuka kembali selama dua minggu mencakup bahasa Inggris dan first aid.',
+               isi='Program sertifikasi pemandu wisata lokal dibuka kembali selama dua minggu.',
                img_url='https://images.unsplash.com/photo-1508193638397-1c4234db14d8?w=600&q=80'),
     ]
     db.session.add_all(berita_data)
@@ -580,25 +579,16 @@ def seed_database():
         Pengumuman(judul='Informasi Tiket Online Destinasi Wisata', tipe='info',
                    tanggal='15 Jul 2025', deskripsi='Pembelian tiket kini bisa dilakukan online melalui aplikasi VisitNusantara.'),
         Pengumuman(judul='Larangan Membawa Drone di Kawasan Candi', tipe='penting',
-                   tanggal='10 Jul 2025', deskripsi='Penggunaan drone dilarang di kawasan Candi tanpa izin resmi Dinas Pariwisata.'),
+                   tanggal='10 Jul 2025', deskripsi='Penggunaan drone dilarang di kawasan Candi tanpa izin resmi.'),
     ]
     db.session.add_all(pengumuman_data)
     db.session.commit()
     print("✅ Database seeded successfully!")
 
 
-# ─── RUN ────────────────────────────────────────────────────────────────────────
-if __name__ == '__main__':
-    with app.app_context():
-        db.create_all()
-        seed_database()
-    app.run(debug=True, port=5000)
-
-
-# ─── CONTEXT PROCESSOR (inject ticker to all public pages) ───
+# ─── CONTEXT PROCESSOR ──────────────────────────────────────────────────────────
 @app.context_processor
 def inject_globals():
-    # Only for public pages (not admin)
     if request.endpoint and request.endpoint.startswith('admin'):
         return {}
     try:
@@ -606,3 +596,14 @@ def inject_globals():
     except:
         ticker = []
     return dict(pengumuman_ticker=ticker)
+
+
+# ─── INI YANG DIPERBAIKI: Buat tabel & seed SEBELUM gunicorn serve ──────────────
+with app.app_context():
+    db.create_all()
+    seed_database()
+
+
+# ─── RUN (lokal) ────────────────────────────────────────────────────────────────
+if __name__ == '__main__':
+    app.run(debug=True, port=5000)
