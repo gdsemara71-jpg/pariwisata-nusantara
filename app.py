@@ -14,7 +14,7 @@ import os
 # ─── APP CONFIG ────────────────────────────────────────────────────────────────
 app = Flask(__name__)
 app.config['SECRET_KEY'] = 'pariwisata-nusantara-secret-2025'
-app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///pariwisata.db'
+app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///' + os.path.join('/tmp', 'pariwisata.db')
 app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
 app.config['UPLOAD_FOLDER'] = 'static/img/uploads'
 app.config['MAX_CONTENT_LENGTH'] = 16 * 1024 * 1024  # 16MB max
